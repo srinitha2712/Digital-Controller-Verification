@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"Accept binary inputs; output=1 for reset=0, enable=1, input_a=1, input_b=1",Accepted; simulated output=1,PASS,"Matches supplied practice row T08 (0,1,1,1 -> 1); see practice_simulation_results.csv"
+T02,Missing or empty input,Reject record when a required input is blank; do not run the controller,Rejected: input_b is empty; no output produced,PASS,Validation performed before 1-bit RTL simulation; missing input is not silently converted to 0
+T03,Constraint violation,"Reject values outside binary domain {0,1}","Rejected: input_a=2 is outside allowed range {0,1}; no output produced",PASS,Input-domain check performed before 1-bit RTL simulation
